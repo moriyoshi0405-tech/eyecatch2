@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: #f5f5f5;
+  font-family: 'Zen Maru Gothic', sans-serif;
+}
+
+/* バナー */
+.banner {
+  width: 100%;
+  max-width: 1100px;
+  height: 180px;
+  margin: 0 auto;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff6f6, #f0f4ff);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  padding: 0 50px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* 👇 ここをあとでURLに変更 */
+.banner:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+/* 背景 */
+.banner::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,150,150,0.2), transparent 60%);
+  animation: bgMove 12s linear infinite;
+}
+
+@keyframes bgMove {
+  0% { transform: translate(-10%, -10%) rotate(0deg); }
+  100% { transform: translate(-20%, -20%) rotate(360deg); }
+}
+
+/* テキスト */
+.text-area {
+  z-index: 1;
+}
+
+.small {
+  font-size: 16px;
+  color: #777;
+  margin-bottom: 5px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.main {
+  font-size: 34px;
+  font-weight: 700;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cross {
+  font-size: 40px;
+  color: #ff6b6b;
+}
+
+.sub {
+  font-size: 14px;
+  color: #888;
+  margin-top: 5px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.5s forwards;
+}
+
+/* 🎧 再生ボタン */
+.play {
+  position: absolute;
+  right: 60px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(255,107,107,0.4);
+  z-index: 2;
+  transition: all 0.3s ease;
+
+  /* 脈打ち */
+  animation: pulse 2s infinite;
+}
+
+/* ▶ */
+.play::before {
+  content: "";
+  border-left: 18px solid white;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  margin-left: 4px;
+}
+
+/* 🔥 波紋エフェクト */
+.play::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(255,107,107,0.4);
+  animation: ripple 2s infinite;
+  z-index: -1;
+}
+
+/* ホバー */
+.banner:hover .play {
+  transform: scale(1.15);
+}
+
+/* アニメーション */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 👇 ここにURLを入れる -->
+<div class="banner" onclick="location.href='ここにリンクURLを入れる'">
+
+  <div class="text-area">
+    <div class="small">物語に、音が重なる</div>
+
+    <div class="main">
+      小説 <span class="cross">×</span> 音楽
+    </div>
+
+    <div class="sub">読むと、聴こえてくる作品たち</div>
+  </div>
+
+  <div class="play"></div>
+
+</div>
+
+</body>
+</html>
